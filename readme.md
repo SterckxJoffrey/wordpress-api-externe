@@ -23,6 +23,26 @@ Ce projet est un site WordPress transformé en **SPA (Single Page Application)**
 
 ---
 
+🌍 API externe (NewsAPI)
+
+Ce projet utilise une API externe pour récupérer des actualités sur la Belgique.
+
+L’API utilisée est : NewsAPI
+
+Elle permet d’obtenir des articles de presse récents provenant de différentes sources en ligne.
+
+⚙️ Fonctionnement
+Le site WordPress envoie une requête HTTP vers NewsAPI via wp_remote_get()
+La requête demande des articles contenant le mot-clé "belgium"
+L’API renvoie une réponse au format JSON contenant les articles
+Le projet filtre et récupère uniquement les données utiles (titre, description, lien, date)
+Ces données sont exposées via une route REST WordPress :
+/wp-json/custom/v1/news
+📡 Exemple de requête utilisée
+https://newsapi.org/v2/everything?q=belgium&pageSize=5&sortBy=publishedAt&apiKey=XXX
+
+---
+
 ## 🐳 Lancer le projet
 
 ### 1. Démarrer les conteneurs Docker
@@ -33,4 +53,7 @@ Résultat du codeFile README.md successfully generated.
 
 ```bash
 docker compose up -d
+
+
+
 
