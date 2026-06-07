@@ -1,8 +1,3 @@
-Python# Let's generate a well-structured and professionally formatted Markdown file for the user's project.
-# The user wants the project specification/documentation put into a Markdown file in French.
-
-content = """# 📰 WordPress SPA News Project
-
 Ce projet est un site WordPress transformé en **SPA (Single Page Application)** intégrant une API d'actualités externe via **NewsAPI**.
 
 ---
