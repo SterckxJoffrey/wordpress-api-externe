@@ -1,0 +1,61 @@
+WORDPRESS REST API - NEWS INTEGRATION
+
+--------------------------------------------------
+FUNCTION: get_belgium_news
+--------------------------------------------------
+
+function get_belgium_news(WP_REST_Request $request) {
+
+    $apiKey = NEWS_API_KEY;
+
+    $category = $request->get_param('category');
+    $search = $request->get_param('q');
+
+    // URL base (top headlines)
+    $url = "https://newsapi.org/v2/top-headlines?language=en&pageSize=5&apiKey=" . $apiKey;
+
+    // Filtre catégorie
+    if (!empty($category)) {
+        $url .= "&category=" . urlencode($category);
+    }
+
+    // Recherche texte (prioritaire)
+    if (!empty($search)) {
+        $url = "https://newsapi.org/v2/everything?q=" . urlencode($search) . "&pageSize=5&sortBy=publishedAt&language=en&apiKey=" . $apiKey;
+    }
+
+    $response = wp_remote_get($url, [
+        'headers' => [
+            'User-Agent' => 'WordPress-local-dev/1.0'
+        ],
+        'timeout' => 10
+    ]);
+
+    if (is_wp_error($response)) {
+        return ['articles' => []];
+    }
+
+    $body = wp_remote_retrieve_body($response);
+    $data = json_decode($body, true);
+
+    if (!isset($data['articles'])) {
+        return ['articles' => []];
+    }
+
+    return $data;
+}
+
+--------------------------------------------------
+REST ROUTE
+--------------------------------------------------
+
+add_action('rest_api_init', function () {
+    register_rest_route('custom/v1', '/news', array(
+        'methods'  => 'GET',
+        'callback' => 'get_belgium_news'
+    ));
+});
+
+--------------------------------------------------
+END OF FILE
+--------------------------------------------------
